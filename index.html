@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Magical Library Storytime</title>
+  <style>
+    :root{
+      --bg-grad: linear-gradient(180deg,#fff7ea 0%,#f0f8ff 45%,#e9f2ff 100%);
+      --warm: #ffb06b;
+      --ink: #2b2f3a;
+      --page: #fffdf7;
+      --accent: #9bd1ff;
+      --radius:16px;
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    html,body{height:100%;margin:0}
+    body{background:var(--bg-grad);display:flex;align-items:center;justify-content:center;padding:2rem}
+
+    .stage{width:100%;max-width:1100px;background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.85));padding:2rem;border-radius:20px;box-shadow:0 18px 50px rgba(20,30,50,0.08);position:relative;overflow:hidden}
+
+    header{display:flex;gap:1rem;align-items:center}
+    .logo{width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,var(--warm),#ffd08a);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:20px}
+    h1{margin:0;color:var(--ink);font-size:1.6rem}
+    p.lead{margin:0;color:#556070}
+
+    .layout{display:grid;grid-template-columns:1fr 320px;gap:1.25rem;margin-top:1rem}
+    .card{background:var(--page);padding:1.2rem;border-radius:12px;border:1px solid rgba(30,40,60,0.03)}
+    .btn{background:linear-gradient(90deg,var(--accent),#cfe9ff);padding:.6rem 1rem;border-radius:12px;color:#06304a;font-weight:700;text-decoration:none;display:inline-block}
+
+    /* floating book and pages */
+    .book{position:absolute;left:8%;top:10%;width:160px;height:160px}
+    .page{width:36px;height:24px;position:absolute;opacity:.95;transform-origin:center;animation:floatPage 6s ease-in-out infinite}
+    @keyframes floatPage{0%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(6deg)}100%{transform:translateY(0) rotate(-4deg)}}
+
+    /* friendly owl */
+    .owl{position:absolute;right:8%;top:12%;width:96px;height:96px;animation:hoot 5s ease-in-out infinite}
+    @keyframes hoot{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+    /* stars twinkle */
+    .star{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;opacity:.9;animation:twinkle 2s infinite}
+    @keyframes twinkle{0%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}100%{opacity:.2;transform:scale(.8)}}
+
+    /* responsive */
+    @media (max-width:900px){.layout{grid-template-columns:1fr}.book,.owl{display:none}}
+
+  </style>
+</head>
+<body>
+  <div class="stage" role="main" aria-labelledby="page-title">
+
+    <!-- decorative floating book -->
+    <svg class="book" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="gbook" x1="0" x2="1"><stop offset="0" stop-color="#ffd08a"/><stop offset="1" stop-color="#ffb06b"/></linearGradient>
+      </defs>
+      <g>
+        <rect x="8" y="28" width="144" height="96" rx="10" fill="#fffef9" stroke="#f0d9b0" stroke-width="2"/>
+        <path d="M8 28 C36 10 124 10 152 28" fill="none" stroke="#ffd08a" stroke-width="2" opacity="0.6"/>
+        <!-- open pages -->
+        <path d="M20 40 C48 66 112 66 140 40" fill="#fffdf7" stroke="#f5e6c9" stroke-width="1"/>
+        <g transform="translate(30,48)" fill="#06304a" opacity="0.9">
+          <rect x="0" y="0" width="80" height="6" rx="3"/>
+          <rect x="0" y="12" width="60" height="6" rx="3"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- floating pages -->
+    <svg class="page" style="left:30%;top:8%;animation-delay:0s" viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="24" rx="3" fill="#fffdf7" stroke="#f0d9b0"/><path d="M6 6h24" stroke="#c5b29a" stroke-width="1.2"/></svg>
+    <svg class="page" style="left:44%;top:6%;animation-delay:1s" viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="24" rx="3" fill="#fffdf7" stroke="#f0d9b0"/><path d="M6 10h20" stroke="#c5b29a" stroke-width="1.2"/></svg>
+    <svg class="page" style="left:58%;top:10%;animation-delay:2s" viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="24" rx="3" fill="#fffdf7" stroke="#f0d9b0"/><path d="M8 8h18" stroke="#c5b29a" stroke-width="1.2"/></svg>
+
+    <!-- friendly owl -->
+    <svg class="owl" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="owlg" x1="0" x2="1"><stop offset="0" stop-color="#ffd08a"/><stop offset="1" stop-color="#ffb06b"/></linearGradient>
+      </defs>
+      <g>
+        <ellipse cx="32" cy="44" rx="22" ry="10" fill="#efe7d8" opacity="0.6"/>
+        <path d="M16 38 C18 18 46 18 48 38 C48 46 40 56 32 56 C24 56 16 46 16 38 Z" fill="url(#owlg)" stroke="#6b3b1f" stroke-width="1"/>
+        <circle cx="24" cy="34" r="4" fill="#081827"/>
+        <circle cx="40" cy="34" r="4" fill="#081827"/>
+        <path d="M28 44c2 2 6 2 8 0" stroke="#6b3b1f" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      </g>
+    </svg>
+
+    <!-- small twinkly stars -->
+    <div class="star" style="left:12%;top:20%;animation-delay:0s;width:10px;height:10px;border-radius:50%;background:#fff"></div>
+    <div class="star" style="left:86%;top:18%;animation-delay:.6s;width:8px;height:8px;background:#fff"></div>
+    <div class="star" style="left:70%;top:40%;animation-delay:1.2s;width:12px;height:12px;background:#fff"></div>
+
+    <header>
+      <div class="logo" aria-hidden="true">ML</div>
+      <div>
+        <h1 id="page-title">Magical Library Storytime</h1>
+        <p class="lead">Cozy reading circles, animated picture books, friendly owls, and floating pages — a gentle story festival for children and families.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main class="card" aria-labelledby="head">
+        <h2 id="head" style="margin-top:0;color:var(--ink)">What to expect</h2>
+        <p style="color:#556070">Short story sessions, puppet readings, craft bookmarks, and a quiet nook for little imaginations. Easy accessibility and family seating included.</p>
+
+        <div style="margin-top:1rem">
+          <a class="btn" href="#">Reserve a Story Spot</a>
+        </div>
+
+        <section style="margin-top:1rem">
+          <h3 style="margin:0 0 .35rem 0">Activities</h3>
+          <ul style="margin:0;padding-left:1.15rem;color:#556070">
+            <li>Illustrated story circle (ages 3+)</li>
+            <li>Make-your-own bookmark table</li>
+            <li>Gentle puppet theater</li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="card">
+        <h4 style="margin-top:0;color:var(--ink)">Quick Info</h4>
+        <div style="color:#556070;margin:.4rem 0">Date: <strong>Weekend Morning</strong></div>
+        <div style="color:#556070;margin:.4rem 0">Time: <strong>10:00am — 12:30pm</strong></div>
+        <div style="color:#556070;margin:.4rem 0">Location: <strong>Community Library Lawn</strong></div>
+
+        <div style="margin-top:1rem">
+          <a class="btn" href="#">Get Tickets</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer style="margin-top:1rem;color:#7a8a9a">Designed with soft page gradients, warm tones, and friendly SVGs to make stories come alive for kids.</footer>
+
+  </div>
+</body>
+</html>
